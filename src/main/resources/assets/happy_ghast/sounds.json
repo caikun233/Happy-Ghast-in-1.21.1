@@ -1,0 +1,10 @@
+{
+  "dried_ghast_idle": { "sounds": [{"name": "happy_ghast:dried_ghast_idle"}] },
+  "dried_ghast_hydrate": { "sounds": [{"name": "happy_ghast:dried_ghast_hydrate"}] },
+  "dried_ghast_convert": { "sounds": [{"name": "happy_ghast:dried_ghast_convert"}] },
+  "happy_ghast_ambient": { "sounds": [{"name": "happy_ghast:happy_ghast_ambient"}] },
+  "happy_ghast_hurt": { "sounds": [{"name": "happy_ghast:happy_ghast_hurt"}] },
+  "happy_ghast_death": { "sounds": [{"name": "happy_ghast:happy_ghast_death"}] },
+  "ghastling_ambient": { "sounds": [{"name": "happy_ghast:ghastling_ambient"}] },
+  "ghastling_hurt": { "sounds": [{"name": "happy_ghast:ghastling_hurt"}] }
+}
