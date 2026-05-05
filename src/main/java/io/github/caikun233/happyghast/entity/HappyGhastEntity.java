@@ -17,12 +17,15 @@ import net.minecraft.world.entity.*;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.goal.*;
+import net.minecraft.world.entity.ai.control.MoveControl;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
+import net.minecraft.util.RandomSource;
 import org.jetbrains.annotations.Nullable;
 
+import java.util.EnumSet;
 import java.util.List;
 
 public class HappyGhastEntity extends FlyingMob {
@@ -68,7 +71,7 @@ public class HappyGhastEntity extends FlyingMob {
     @Override
     protected void registerGoals() {
         this.goalSelector.addGoal(1, new LookAtPlayerGoal(this, Player.class, 8.0F));
-        this.goalSelector.addGoal(2, new WaterAvoidingRandomFlyingGoal(this, 1.0));
+        this.goalSelector.addGoal(2, new RandomFloatAroundGoal(this));
         this.goalSelector.addGoal(3, new RandomLookAroundGoal(this));
     }
 
@@ -243,6 +246,42 @@ public class HappyGhastEntity extends FlyingMob {
         }
         if (tag.contains(TAG_HARNESS_COLOR)) {
             this.entityData.set(HARNESS_COLOR, tag.getInt(TAG_HARNESS_COLOR));
+        }
+    }
+
+    static class RandomFloatAroundGoal extends Goal {
+        private final HappyGhastEntity ghast;
+
+        public RandomFloatAroundGoal(HappyGhastEntity ghast) {
+            this.ghast = ghast;
+            this.setFlags(EnumSet.of(Goal.Flag.MOVE));
+        }
+
+        @Override
+        public boolean canUse() {
+            MoveControl moveControl = this.ghast.getMoveControl();
+            if (!moveControl.hasWanted()) {
+                return true;
+            }
+            double dx = moveControl.getWantedX() - this.ghast.getX();
+            double dy = moveControl.getWantedY() - this.ghast.getY();
+            double dz = moveControl.getWantedZ() - this.ghast.getZ();
+            double distSq = dx * dx + dy * dy + dz * dz;
+            return distSq < 1.0 || distSq > 3600.0;
+        }
+
+        @Override
+        public boolean canContinueToUse() {
+            return false;
+        }
+
+        @Override
+        public void start() {
+            RandomSource random = this.ghast.getRandom();
+            double x = this.ghast.getX() + (random.nextFloat() * 2.0F - 1.0F) * 16.0F;
+            double y = this.ghast.getY() + (random.nextFloat() * 2.0F - 1.0F) * 16.0F;
+            double z = this.ghast.getZ() + (random.nextFloat() * 2.0F - 1.0F) * 16.0F;
+            this.ghast.getMoveControl().setWantedPosition(x, y, z, 1.0);
         }
     }
 }

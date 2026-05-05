@@ -1,0 +1,19 @@
+steps:
+  - name: Set up Java 21
+    uses: actions/setup-java@v4
+    with:
+      java-version: '21'
+      distribution: 'temurin'
+
+  - name: Cache Gradle and NeoForge dependencies
+    uses: actions/cache@v4
+    with:
+      path: |
+        ~/.gradle/caches
+        ~/.gradle/wrapper
+      key: ${{ runner.os }}-gradle-${{ hashFiles('**/*.gradle*', '**/gradle-wrapper.properties') }}
+      restore-keys: |
+        ${{ runner.os }}-gradle-
+
+  - name: Download NeoForge dependencies
+    run: ./gradlew dependencies --no-daemon
