@@ -26,6 +26,7 @@ public class ModEntityTypes {
             "happy_ghast",
             () -> EntityType.Builder.<HappyGhastEntity>of(HappyGhastEntity::new, MobCategory.CREATURE)
                     .sized(4.0F, 4.0F)
+                    .stepSize(1.0F)
                     .clientTrackingRange(12)
                     .build("happy_ghast")
     );

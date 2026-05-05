@@ -1,16 +1,12 @@
 package io.github.caikun233.happyghast.entity;
 
 import io.github.caikun233.happyghast.item.HarnessItem;
-import io.github.caikun233.happyghast.registry.ModItems;
 import io.github.caikun233.happyghast.registry.ModSounds;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
-import net.minecraft.server.level.ServerLevel;
-import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundSource;
-import net.minecraft.world.DifficultyInstance;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.*;
@@ -25,6 +21,7 @@ import net.minecraft.world.phys.Vec3;
 import net.minecraft.util.RandomSource;
 import org.jetbrains.annotations.Nullable;
 
+import java.lang.reflect.Field;
 import java.util.EnumSet;
 import java.util.List;
 
@@ -48,7 +45,6 @@ public class HappyGhastEntity extends FlyingMob {
     public HappyGhastEntity(EntityType<? extends HappyGhastEntity> type, Level level) {
         super(type, level);
         this.noCulling = true;
-        this.setMaxUpStep(1.0F);
     }
 
     public static AttributeSupplier.Builder createAttributes() {
@@ -177,7 +173,7 @@ public class HappyGhastEntity extends FlyingMob {
                 if (player.getAbilities().flying) {
                     // creative flight handled elsewhere
                 } else {
-                    if (player.isJumping) dy = 0.1;
+                    if (isPlayerJumping(player)) dy = 0.1;
                     else if (player.isShiftKeyDown()) dy = -0.1;
                 }
 
@@ -246,6 +242,28 @@ public class HappyGhastEntity extends FlyingMob {
         }
         if (tag.contains(TAG_HARNESS_COLOR)) {
             this.entityData.set(HARNESS_COLOR, tag.getInt(TAG_HARNESS_COLOR));
+        }
+    }
+
+    // Reflection helper to access LivingEntity#jumping (protected in 1.21.1)
+    private static final Field JUMPING_FIELD;
+    static {
+        Field f = null;
+        try {
+            f = net.minecraft.world.entity.LivingEntity.class.getDeclaredField("jumping");
+            f.setAccessible(true);
+        } catch (NoSuchFieldException e) {
+            // field not found; jump detection will be disabled
+        }
+        JUMPING_FIELD = f;
+    }
+
+    private static boolean isPlayerJumping(Player player) {
+        if (JUMPING_FIELD == null) return false;
+        try {
+            return JUMPING_FIELD.getBoolean(player);
+        } catch (IllegalAccessException e) {
+            return false;
         }
     }
 

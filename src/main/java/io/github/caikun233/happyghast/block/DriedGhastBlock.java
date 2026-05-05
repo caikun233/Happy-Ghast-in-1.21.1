@@ -4,7 +4,6 @@ import io.github.caikun233.happyghast.entity.GhastlingEntity;
 import io.github.caikun233.happyghast.registry.ModEntityTypes;
 import io.github.caikun233.happyghast.registry.ModSounds;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.RandomSource;
@@ -16,7 +15,6 @@ import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.IntegerProperty;
 import net.minecraft.world.level.material.FluidState;
 import net.minecraft.world.level.material.Fluids;
-import net.minecraft.world.phys.Vec3;
 
 public class DriedGhastBlock extends Block {
     public static final IntegerProperty HYDRATION = IntegerProperty.create("hydration", 0, 4);
