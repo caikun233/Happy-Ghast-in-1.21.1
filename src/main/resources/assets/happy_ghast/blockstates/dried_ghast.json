@@ -1,0 +1,9 @@
+{
+  "variants": {
+    "hydration=0": { "model": "happy_ghast:block/dried_ghast_0" },
+    "hydration=1": { "model": "happy_ghast:block/dried_ghast_1" },
+    "hydration=2": { "model": "happy_ghast:block/dried_ghast_2" },
+    "hydration=3": { "model": "happy_ghast:block/dried_ghast_3" },
+    "hydration=4": { "model": "happy_ghast:block/dried_ghast_4" }
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "TTT",
+    "TST",
+    "TTT"
+  ],
+  "key": {
+    "T": { "item": "minecraft:ghast_tear" },
+    "S": { "item": "minecraft:soul_sand" }
+  },
+  "result": {
+    "id": "happy_ghast:dried_ghast",
+    "count": 1
+  }
+}

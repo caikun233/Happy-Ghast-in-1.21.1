@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "happy_ghast:item/harness",
+    "layer1": "happy_ghast:item/harness_overlay"
+  }
+}

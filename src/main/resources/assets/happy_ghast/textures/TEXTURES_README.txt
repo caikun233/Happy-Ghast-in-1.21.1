@@ -1,0 +1,11 @@
+Place the following textures here:
+- block/dried_ghast_0.png  (dry ghast block, no water)
+- block/dried_ghast_1.png  (1/4 hydrated)
+- block/dried_ghast_2.png  (2/4 hydrated)
+- block/dried_ghast_3.png  (3/4 hydrated)
+- block/dried_ghast_4.png  (fully hydrated)
+- item/harness.png          (harness base layer)
+- item/harness_overlay.png  (harness color overlay)
+- entity/ghastling/ghastling.png
+- entity/happy_ghast/happy_ghast.png
+- entity/happy_ghast/harness.png  (harness overlay on entity)

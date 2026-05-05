@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "LGL",
+    "LWL",
+    " L "
+  ],
+  "key": {
+    "L": { "item": "minecraft:leather" },
+    "G": { "item": "minecraft:glass_pane" },
+    "W": { "item": "minecraft:white_wool" }
+  },
+  "result": {
+    "id": "happy_ghast:harness",
+    "count": 1
+  }
+}
